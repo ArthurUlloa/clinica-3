@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Vitae | Saúde e Bem-Estar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIÁVEIS DE DESIGN SYSTEM --- */
+        :root {
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --secondary: #0d9488;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --error: #ef4444;
+            --success: #22c55e;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            --transition: all 0.2s ease-in-out;
+        }
+
+        /* --- RESET & LABELS BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- HEADER & NAVEGAÇÃO --- */
+        header {
+            background: var(--surface);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .btn-appointment {
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-appointment:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background-color: var(--text-main);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdfa 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: #0f172a;
+        }
+
+        .hero-title span {
+            color: var(--primary);
+        }
+
+        .hero-text {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .hero-img-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Ilustração SVG moderna integrada para UX limpo */
+        .hero-svg {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+        }
+
+        /* --- SERVIÇOS / ESPECIALIDADES --- */
+        .services {
+            padding: 80px 0;
+            background: var(--surface);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            padding: 32px;
+            border-radius: var(--radius);
+            background: var(--background);
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: #e0f2fe;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* --- AGENDAMENTO E FLUXO DE PAGAMENTO SIMULADO --- */
+        .booking-section {
+            padding: 80px 0;
+        }
+
+        .booking-wizard {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            max-width: 700px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .wizard-header {
+            display: flex;
+            background: #f1f5f9;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .step-indicator {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-muted);
+            border-bottom: 3px solid transparent;
+        }
+
+        .step-indicator.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: var(--surface);
+        }
+
+        .wizard-body {
+            padding: 40px;
+        }
+
+        .wizard-step {
+            display: none;
+        }
+
+        .wizard-step.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .wizard-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 32px;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text-main);
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        /* Tela de Sucesso */
+        .success-screen {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: #dcfce7;
+            color: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 24px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 30px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* --- RESPONSIVIDADE (MOBILE-FIRST OUTLOOK) --- */
+        @media (max-width: 968px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-title {
+                font-size: 36px;
+            }
+            .hero-img-container {
+                order: -1;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .nav-menu {
+                position: absolute;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--surface);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                transition: var(--transition);
+                box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            }
+            .nav-menu.active {
+                left: 0;
+            }
+            .wizard-body {
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .wizard-header {
+                font-size: 12px;
+            }
+            .step-indicator {
+                padding: 12px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                Vitae
+            </a>
+            
+            <button class="menu-toggle" id="mobile-menu" aria-label="Abrir Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#" class="nav-link">Início</a></li>
+                <li><a href="#servicos" class="nav-link">Especialidades</a></li>
+                <li><a href="#agendamento" class="nav-link">Convênios</a></li>
+                <li><a href="#agendamento" class="btn-appointment">Agendar Consulta</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <h1 class="hero-title">Cuidar da sua saúde <span>nunca foi tão simples.</span></h1>
+                <p class="hero-text">Agende consultas médicas presenciais ou por telemedicina em menos de 2 minutos. Atendimento humanizado com profissionais renomados.</p>
+                <a href="#agendamento" class="btn-appointment" style="font-size: 18px; padding: 16px 32px;">Marcar Consulta Agora</a>
+            </div>
+            <div class="hero-img-container">
+                <svg class="hero-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="80" fill="#0284c7" opacity="0.1"/>
+                    <rect x="60" y="50" width="80" height="110" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
+                    <line x1="75" y1="80" x2="125" y2="80" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="75" y1="100" x2="115" y2="100" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="75" y1="120" x2="105" y2="120" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="140" cy="130" r="25" fill="#0d9488" />
+                    <path d="M140 120 v20 M130 130 h20" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="servicos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossas Especialidades</h2>
+                <p>Equipe multidisciplinar pronta para oferecer o melhor diagnóstico e acompanhamento para você e sua família.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🫀</div>
+                    <h3>Cardiologia</h3>
+                    <p>Prevenção, diagnóstico e tratamento de doenças que acometem o coração e o sistema circulatório.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧠</div>
+                    <h3>Neurologia</h3>
+                    <p>Avaliação aprofundada do sistema nervoso central e periférico para distúrbios e dores crônicas.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👶</div>
+                    <h3>Pediatria</h3>
+                    <p>Cuidado integral e humanizado voltado para o desenvolvimento saudável de crianças e adolescentes.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🦴</div>
+                    <h3>Ortopedia</h3>
+                    <p>Especialistas em reabilitação estrutural, ossos, músculos e lesões esportivas ou cotidianas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-section" id="agendamento">
+        <div class="container">
+            <div class="section-header">
+                <h2>Agendamento Online</h2>
+                <p>Escolha o profissional, o horário e realize a confirmação rápida.</p>
+            </div>
+
+            <div class="booking-wizard">
+                <div class="wizard-header">
+                    <div class="step-indicator active" id="ind-0">1. Dados da Consulta</div>
+                    <div class="step-indicator" id="ind-1">2. Pagamento (Simulação)</div>
+                    <div class="step-indicator" id="ind-2">3. Confirmação</div>
+                </div>
+
+                <div class="wizard-body">
+                    <form id="appointmentForm" onsubmit="event.preventDefault();">
+                        
+                        <div class="wizard-step active" id="step-0">
+                            <div class="form-group">
+                                <label for="specialty">Selecione a Especialidade</label>
+                                <select id="specialty" class="form-control" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="cardio">Cardiologia (R$ 250,00)</option>
+                                    <option value="neuro">Neurologia (R$ 300,00)</option>
+                                    <option value="pediatria">Pediatria (R$ 220,00)</option>
+                                    <option value="orto">Ortopedia (R$ 240,00)</option>
+                                </select>
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label for="date">Data Desejada</label>
+                                    <input type="date" id="date" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="time">Horário</label>
+                                    <select id="time" class="form-control" required>
+                                        <option value="">Escolha a hora...</option>
+                                        <option value="08:00">08:00</option>
+                                        <option value="10:00">10:00</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="16:00">16:00</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="patient-name">Nome Completo do Paciente</label>
+                                <input type="text" id="patient-name" class="form-control" placeholder="Ex: Maria Silva" required>
+                            </div>
+                        </div>
+
+                        <div class="wizard-step" id="step-1">
+                            <div style="background: #eff6ff; padding: 16px; border-radius: 8px; margin-bottom: 24px; border-left: 4px solid var(--primary);">
+                                <p style="font-size: 14px; color: var(--primary-hover); font-weight: 500;">
+                                    🔒 <strong>Ambiente de Testes Seguro:</strong> Os campos abaixo servem para demonstrar a experiência do usuário. Nenhum valor real será cobrado.
+                                </p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="card-number">Número do Cartão</label>
+                                <input type="text" id="card-number" class="form-control" placeholder="4444 4444 4444 4444" required>
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label for="card-expiry">Validade</label>
+                                    <input type="text" id="card-expiry" class="form-control" placeholder="MM/AA" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-cvv">CVV</label>
+                                    <input type="text" id="card-cvv" class="form-control" placeholder="123" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wizard-step" id="step-2">
+                            <div class="success-screen">
+                                <div class="success-icon">✓</div>
+                                <h3 style="font-size: 24px; margin-bottom: 12px; color: #0f172a;">Consulta Agendada!</h3>
+                                <p style="color: var(--text-muted); margin-bottom: 8px;">O comprovante de pagamento simulado e as instruções de acesso foram enviados para o seu e-mail.</p>
+                                <p style="font-weight: 600; color: var(--secondary);" id="summary-text"></p>
+                            </div>
+                        </div>
+
+                        <div class="wizard-footer" id="wizard-buttons">
+                            <button type="button" class="btn-secondary" id="btn-back" style="visibility: hidden;" onclick="changeStep(-1)">Voltar</button>
+                            <button type="button" class="btn-appointment" id="btn-next" onclick="changeStep(1)">Avançar para Pagamento</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">Vitae</div>
+                    <p>Cuidando da sua saúde com tecnologia, agilidade e o carinho que você merece.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Úteis</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#servicos">Especialidades</a></li>
+                        <li><a href="#">Telemedicina</a></li>
+                        <li><a href="#">Blog da Saúde</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contato e Endereço</h4>
+                    <p style="font-size: 14px; margin-bottom: 8px;">📞 (11) 4003-0000</p>
+                    <p style="font-size: 14px; margin-bottom: 8px;">✉️ contato@clinicavitae.com.br</p>
+                    <p style="font-size: 14px;">📍 Av. Paulista, 1000 - São Paulo/SP</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Clínica Vitae. Todos os direitos reservados. Responsável Técnico: Dr. Silva CRM/SP 00000.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Responsivo Mobile
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Fechar menu ao clicar em qualquer item
+        document.querySelectorAll('.nav-link, .btn-appointment').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Lógica do Agendamento por Passos (Wizard Form)
+        let currentStep = 0;
+        const totalSteps = 3;
+
+        function changeStep(direction) {
+            const form = document.getElementById('appointmentForm');
+            
+            // Validação de campos antes de avançar
+            if (direction === 1) {
+                const currentInputs = document.getElementById(`step-${currentStep}`).querySelectorAll('input, select');
+                for (let input of currentInputs) {
+                    if (!input.checkValidity()) {
+                        input.reportValidity();
+                        return;
+                    }
+                }
+            }
+
+            // Oculta passo atual
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            document.getElementById(`ind-${currentStep}`).classList.remove('active');
+
+            // Atualiza índice
+            currentStep += direction;
+
+            // Exibe novo passo
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            document.getElementById(`ind-${currentStep}`).classList.add('active');
+
+            // Controla comportamento dos botões do Rodapé do Formulário
+            const btnBack = document.getElementById('btn-back');
+            const btnNext = document.getElementById('btn-next');
+            const wizardButtons = document.getElementById('wizard-buttons');
+
+            if (currentStep === 0) {
+                btnBack.style.visibility = 'hidden';
+                btnNext.innerText = 'Avançar para Pagamento';
+            } else if (currentStep === 1) {
+                btnBack.style.visibility = 'visible';
+                btnNext.innerText = 'Confirmar e Pagar (Simulação)';
+                btnNext.style.background = 'var(--secondary)';
+            } else if (currentStep === 2) {
+                // Prepara resumo final dinâmico
+                const paciente = document.getElementById('patient-name').value;
+                const dataSel = document.getElementById('date').value.split('-').reverse().join('/');
+                const horaSel = document.getElementById('time').value;
+                
+                document.getElementById('summary-text').innerText = `${paciente} • ${dataSel} às ${horaSel}`;
+                
+                // Oculta os botões na tela de sucesso
+                wizardButtons.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
